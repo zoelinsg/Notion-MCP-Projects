@@ -1,5 +1,5 @@
 from __future__ import annotations
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional
 import httpx
 
 class NotionClient:
@@ -39,5 +39,28 @@ class NotionClient:
         r.raise_for_status()
         return r.json()
 
+    def create_page_under_page(self, parent_page_id: str, title: str) -> Dict[str, Any]:
+        """Create a page whose parent is another page (not a database)."""
+        r = self._client.post(
+            "/pages",
+            json={
+                "parent": {"type": "page_id", "page_id": parent_page_id},
+                "properties": {
+                    "title": {"title": [{"type": "text", "text": {"content": title}}]}
+                },
+            },
+        )
+        r.raise_for_status()
+        return r.json()
+
+    def append_blocks(self, block_id: str, children: List[Dict[str, Any]]) -> Dict[str, Any]:
+        """Append child blocks to a page or block."""
+        r = self._client.patch(
+            f"/blocks/{block_id}/children",
+            json={"children": children},
+        )
+        r.raise_for_status()
+        return r.json()
+    
     def close(self) -> None:
         self._client.close()
