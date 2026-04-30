@@ -77,3 +77,8 @@ poetry run python -c "from homeops_mcp.server import create_daily_digest; print(
 #### Security
 * Never commit `.env`
 * Limit integration access to only required pages/databases
+
+## Demo
+[▶ Watch Demo on YouTube](https://youtu.be/uThZ885PJ1U)
+
+[![Demo Video](https://img.youtube.com/vi/uThZ885PJ1U/0.jpg)](https://youtu.be/uThZ885PJ1U)
