@@ -59,7 +59,7 @@ poetry install
 poetry run python -m homeops_mcp.server
 ```
 
-### Demo (fast)
+### Report (fast)
 
 Generate a report page in Notion:
 ```bash
